@@ -203,9 +203,8 @@ for (const link of [
   SEED_CONTENT.contact?.facebook,
   SEED_CONTENT.contact?.tiktok,
   SEED_CONTENT.contact?.bookingUrl,
-  SEED_CONTENT.location?.addressLine,
-  SEED_CONTENT.location?.neighborhood,
   SEED_CONTENT.location?.complement,
+  SEED_CONTENT.location?.reference,
   SEED_CONTENT.reviews?.googleReviewUrl,
   SEED_CONTENT.reviews?.googleProfileUrl,
   SEED_CONTENT.contact?.email,
@@ -213,6 +212,16 @@ for (const link of [
 ]) {
   check(!link, 'seed: canais/endereço opcionais devem começar vazios');
 }
+check(
+  SEED_CONTENT.location?.addressLine === 'Av. Juracy de Sales Fortes',
+  'seed: endereço deve ser a Av. Juracy de Sales Fortes (sem número inventado)'
+);
+check(SEED_CONTENT.location?.neighborhood === 'Nova São Luís Gonzaga', 'seed: bairro inesperado');
+check(SEED_CONTENT.location?.postalCode === '65708-000', 'seed: CEP inesperado');
+check(
+  Number.isFinite(SEED_CONTENT.location?.lat) && Number.isFinite(SEED_CONTENT.location?.lng),
+  'seed: coordenadas da barbearia ausentes'
+);
 
 /* 8. Configuração pública do Supabase (nunca service_role) ------------------ */
 const config = read('assets/js/config.js');

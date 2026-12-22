@@ -618,12 +618,12 @@ function renderLocal(c, ctx) {
     <div class="admin-card__head">
       <div>
         <h2>Endereço</h2>
-        <p>Enquanto a rua não for preenchida, o site mostra apenas cidade e estado, e o botão do mapa abre a busca da cidade no Google Maps.</p>
+        <p>Enquanto a rua não for preenchida, o site mostra apenas cidade e estado, e o botão do mapa abre a busca da cidade no Google Maps. O número é opcional — deixe em branco se a ficha não informar.</p>
       </div>
       <span class="admin-card__badge ${loc.addressLine ? 'admin-card__badge--green' : 'admin-card__badge--gold'}">${loc.addressLine ? 'Endereço com rua' : 'Somente cidade'}</span>
     </div>
     <div class="form-grid form-grid--3">
-      ${textField('Rua e número', bindAttr('location.addressLine'), loc.addressLine, {
+      ${textField('Rua (e número, se houver)', bindAttr('location.addressLine'), loc.addressLine, {
         cls: 'span-2',
         maxlength: 140,
         placeholder: 'Ex.: Rua Principal, 123',

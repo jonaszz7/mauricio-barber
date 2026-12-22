@@ -167,18 +167,23 @@ export const SEED_CONTENT = {
     items: []
   },
 
+  // Endereço conferido na ficha do Google Maps da barbearia
+  // ("Barbearia do Mauricio", Av. Juracy de Sales Fortes - Nova).
+  // A ficha não informa número; não invente um.
   location: {
     eyebrow: 'Localização e horários',
     title: 'Onde nos encontrar',
     intro:
-      'Estamos em São Luís Gonzaga do Maranhão — MA. Chame no WhatsApp para confirmar o endereço completo e combinar seu horário.',
+      'Estamos na Av. Juracy de Sales Fortes, no bairro Nova São Luís Gonzaga, em São Luís Gonzaga do Maranhão — MA. Chame no WhatsApp para combinar seu horário.',
     city: 'São Luís Gonzaga do Maranhão',
     state: 'MA',
-    addressLine: '',
-    neighborhood: '',
+    addressLine: 'Av. Juracy de Sales Fortes',
+    neighborhood: 'Nova São Luís Gonzaga',
     complement: '',
     reference: '',
-    postalCode: '',
+    postalCode: '65708-000',
+    lat: -4.37176,
+    lng: -44.661975,
     hoursNote: 'Domingo e feriados: fechado.',
     hours: [
       { key: 'mon', label: 'Segunda-feira', short: 'Seg', open: '08:00', close: '19:00', closed: false },

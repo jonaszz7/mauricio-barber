@@ -126,6 +126,22 @@ function applySeo(content) {
   if (location.addressLine) data.address.streetAddress = location.addressLine;
   if (location.postalCode) data.address.postalCode = location.postalCode;
 
+  const mapUrl = mapsSearchUrl(location);
+  if (mapUrl) data.hasMap = mapUrl;
+
+  const hasGeo =
+    location.lat !== undefined &&
+    location.lat !== null &&
+    location.lat !== '' &&
+    location.lng !== undefined &&
+    location.lng !== null &&
+    location.lng !== '';
+  const lat = Number(location.lat);
+  const lng = Number(location.lng);
+  if (hasGeo && Number.isFinite(lat) && Number.isFinite(lng)) {
+    data.geo = { '@type': 'GeoCoordinates', latitude: lat, longitude: lng };
+  }
+
   const openDays = (location.hours || []).filter((day) => day && !day.closed && day.open && day.close);
   if (openDays.length) {
     const mapDays = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
@@ -716,7 +732,7 @@ function renderLocation(content) {
     noteEl.hidden = !note;
   }
 
-  setText('mapCityTitle', city || 'São Luís Gonzaga — MA');
+  setText('mapCityTitle', hasStreet ? location.addressLine : city || 'São Luís Gonzaga — MA');
   setText('mapCitySubtitle', hasStreet ? 'Toque para carregar o mapa' : 'Toque para abrir no Google Maps');
 
   // Reseta o mapa quando o endereço muda.
