@@ -6,7 +6,7 @@
  */
 
 import { SITE_CONFIG, isSupabaseConfigured, supabaseBaseUrl } from './config.js';
-import { cloneSeed, mergeContent } from './seed.js';
+import { cloneSeed, mergeContent } from './seed.js?v=20261222';
 import { icon, hasIcon } from './icons.js';
 import {
   escapeHtml,
@@ -15,8 +15,8 @@ import {
   digitsOnly,
   formatDateTimePtBr,
   uid
-} from './utils.js';
-import { renderTab, reviewPills, TAB_LABELS, ADMIN_TABS } from './admin-ui.js';
+} from './utils.js?v=20261222';
+import { renderTab, reviewPills, TAB_LABELS, ADMIN_TABS } from './admin-ui.js?v=20261222';
 
 /* -------------------------------------------------------------------------- */
 /* Estado                                                                     */

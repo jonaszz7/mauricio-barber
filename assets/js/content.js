@@ -5,7 +5,7 @@
  */
 
 import { SITE_CONFIG, isSupabaseConfigured, supabaseBaseUrl } from './config.js';
-import { cloneSeed, mergeContent } from './seed.js';
+import { cloneSeed, mergeContent } from './seed.js?v=20261222';
 
 function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
   const controller = new AbortController();

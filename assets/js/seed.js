@@ -182,8 +182,8 @@ export const SEED_CONTENT = {
     complement: '',
     reference: '',
     postalCode: '65708-000',
-    lat: -4.37176,
-    lng: -44.661975,
+    // Nome da ficha no Google Maps, usado junto com o endereço na busca do mapa.
+    placeName: 'Barbearia do Mauricio',
     hoursNote: 'Domingo e feriados: fechado.',
     hours: [
       { key: 'mon', label: 'Segunda-feira', short: 'Seg', open: '08:00', close: '19:00', closed: false },

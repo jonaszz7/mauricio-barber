@@ -5,8 +5,8 @@
  */
 
 import { isSupabaseConfigured } from './config.js';
-import { loadPublicContent, sendContactMessage } from './content.js';
-import { cloneSeed } from './seed.js';
+import { loadPublicContent, sendContactMessage } from './content.js?v=20261222';
+import { cloneSeed } from './seed.js?v=20261222';
 import { icon } from './icons.js';
 import {
   escapeHtml,
@@ -24,7 +24,7 @@ import {
   fullAddress,
   mapsSearchUrl,
   mapsEmbedUrl
-} from './utils.js';
+} from './utils.js?v=20261222';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -128,19 +128,6 @@ function applySeo(content) {
 
   const mapUrl = mapsSearchUrl(location);
   if (mapUrl) data.hasMap = mapUrl;
-
-  const hasGeo =
-    location.lat !== undefined &&
-    location.lat !== null &&
-    location.lat !== '' &&
-    location.lng !== undefined &&
-    location.lng !== null &&
-    location.lng !== '';
-  const lat = Number(location.lat);
-  const lng = Number(location.lng);
-  if (hasGeo && Number.isFinite(lat) && Number.isFinite(lng)) {
-    data.geo = { '@type': 'GeoCoordinates', latitude: lat, longitude: lng };
-  }
 
   const openDays = (location.hours || []).filter((day) => day && !day.closed && day.open && day.close);
   if (openDays.length) {
@@ -747,6 +734,7 @@ function renderLocation(content) {
   if (externalBtn) {
     const mapsUrl = mapsSearchUrl(location);
     externalBtn.dataset.mapsUrl = mapsUrl;
+    if (externalBtn.tagName === 'A') externalBtn.href = mapsUrl;
   }
 }
 
@@ -772,6 +760,12 @@ function handleMapTrigger(event) {
       panel.appendChild(iframe);
       state.mapLoaded = true;
     }
+    return;
+  }
+
+  // Fora do painel, o botão "Ver no mapa" é um link real: deixamos o navegador
+  // abrir (funciona melhor em navegadores internos de apps, que bloqueiam window.open).
+  if (trigger.tagName === 'A' && trigger.getAttribute('href') && trigger.getAttribute('href') !== '#') {
     return;
   }
 

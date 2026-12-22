@@ -173,6 +173,7 @@ export function fullAddress(location = {}) {
 
 export function mapsSearchUrl(location = {}) {
   const parts = [
+    location.placeName,
     location.addressLine,
     location.neighborhood,
     location.city,
@@ -188,7 +189,7 @@ export function mapsEmbedUrl(location = {}) {
   const parts = [location.addressLine, location.neighborhood, location.city, location.state].filter(Boolean);
   const query = parts.join(', ');
   if (!query) return '';
-  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed&hl=pt-BR&z=16`;
+  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed&hl=pt-BR&z=17`;
 }
 
 /** Limita e valida campos de texto simples. */

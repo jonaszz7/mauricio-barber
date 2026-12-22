@@ -104,7 +104,8 @@ for (const file of jsFiles) {
   const source = read(file);
   let match;
   while ((match = importRe.exec(source))) {
-    const target = path.normalize(path.join(path.dirname(file), match[1])).split(path.sep).join('/');
+    const clean = match[1].split(/[?#]/)[0];
+    const target = path.normalize(path.join(path.dirname(file), clean)).split(path.sep).join('/');
     check(exists(target), `${file}: import local não encontrado: ${match[1]}`);
   }
 }
@@ -218,10 +219,7 @@ check(
 );
 check(SEED_CONTENT.location?.neighborhood === 'Nova São Luís Gonzaga', 'seed: bairro inesperado');
 check(SEED_CONTENT.location?.postalCode === '65708-000', 'seed: CEP inesperado');
-check(
-  Number.isFinite(SEED_CONTENT.location?.lat) && Number.isFinite(SEED_CONTENT.location?.lng),
-  'seed: coordenadas da barbearia ausentes'
-);
+check(SEED_CONTENT.location?.placeName === 'Barbearia do Mauricio', 'seed: nome da ficha no Google Maps inesperado');
 
 /* 8. Configuração pública do Supabase (nunca service_role) ------------------ */
 const config = read('assets/js/config.js');

@@ -9,7 +9,7 @@ import {
   safeHttpUrl,
   whatsappLink,
   formatDateTimePtBr
-} from './utils.js';
+} from './utils.js?v=20261222';
 
 export const TAB_LABELS = {
   inicio: 'Início e marca',

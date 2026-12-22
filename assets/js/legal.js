@@ -1,6 +1,6 @@
 /** Atualiza os dados de contato da página de privacidade com o conteúdo publicado. */
-import { loadPublicContent } from './content.js';
-import { whatsappLink } from './utils.js';
+import { loadPublicContent } from './content.js?v=20261222';
+import { whatsappLink } from './utils.js?v=20261222';
 
 async function init() {
   const year = document.getElementById('footerYear');
