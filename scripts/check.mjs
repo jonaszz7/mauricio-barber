@@ -224,12 +224,20 @@ if (urlValue) {
   check(/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(urlValue), 'config.js: supabaseUrl em formato inesperado');
 }
 if (keyValue) {
-  check(keyValue.length > 30, 'config.js: supabaseAnonKey parece curta demais');
-  try {
-    const payload = JSON.parse(Buffer.from(keyValue.split('.')[1] || '', 'base64url').toString('utf8'));
-    check(payload.role === 'anon', `config.js: a chave pública deve ter role "anon" (encontrado: ${payload.role})`);
-  } catch {
-    check(false, 'config.js: não foi possível ler a chave pública como JWT');
+  if (keyValue.startsWith('sb_publishable_')) {
+    check(
+      /^sb_publishable_[A-Za-z0-9_-]{20,}$/.test(keyValue),
+      'config.js: chave publishable em formato inesperado'
+    );
+  } else {
+    check(!keyValue.startsWith('sb_secret_'), 'config.js: NUNCA use uma chave secreta (sb_secret_...) no site');
+    check(keyValue.length > 30, 'config.js: supabaseAnonKey parece curta demais');
+    try {
+      const payload = JSON.parse(Buffer.from(keyValue.split('.')[1] || '', 'base64url').toString('utf8'));
+      check(payload.role === 'anon', `config.js: a chave pública deve ter role "anon" (encontrado: ${payload.role})`);
+    } catch {
+      check(false, 'config.js: não foi possível ler a chave pública como JWT nem como chave publishable');
+    }
   }
 }
 

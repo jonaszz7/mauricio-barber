@@ -40,7 +40,7 @@ Site institucional e painel administrativo da barbearia **Maurício Barber**, em
 
 ### Como os dados conversam
 
-1. O site público chama `GET /rest/v1/site_content?id=eq.1` com a chave `anon`. Se o Supabase não estiver configurado ou falhar, usa `assets/js/seed.js`.
+1. O site público chama `GET /rest/v1/site_content?id=eq.1` com a chave pública (`Publishable key` ou `anon`). Se o Supabase não estiver configurado ou falhar, usa `assets/js/seed.js`.
 2. O formulário chama a função RPC `submit_message(p_name, p_phone, p_message, p_honeypot)`, que valida, aplica limites e grava em `messages`.
 3. O painel faz login no Supabase Auth, confirma a permissão com `rpc('is_admin')`, carrega `site_content` e salva com controle otimista de versão (`version`). Conflitos são avisados em vez de sobrescrever o trabalho de outra pessoa.
 4. Fotos são comprimidas no navegador (canvas → WebP) e enviadas ao bucket público `site-images`. A exclusão de imagens antigas acontece somente depois de salvar o conteúdo.
@@ -70,7 +70,7 @@ O passo a passo completo está em [`SETUP.md`](SETUP.md). Em resumo:
 2. Criar a conta da administradora em Authentication → Users (com **Auto Confirm User**).
 3. Inserir o e-mail dela em `public.admin_users` (comando no SETUP).
 4. Desativar cadastros públicos e configurar as URLs de redirecionamento do Auth.
-5. Copiar **Project URL** e **anon public** para `assets/js/config.js` (nunca `service_role`).
+5. Copiar **Project URL** e a chave pública (**Publishable key** ou **anon public**) para `assets/js/config.js` (nunca `sb_secret_`/`service_role`).
 6. Publicar no GitHub Pages (branch `main`, pasta raiz) ou no Cloudflare Pages.
 
 Depois de configurado:
@@ -123,7 +123,7 @@ Depois de configurado:
 
 - Row Level Security em todas as tabelas; escrita de conteúdo, leitura de mensagens e gerenciamento de imagens somente para contas em `admin_users`.
 - A função pública de mensagens é `SECURITY DEFINER`, com validação de tamanhos, honeypot e limites por telefone e globais; o público não tem permissão de ler nem alterar `messages`.
-- O painel nunca usa a chave `service_role`.
+- O painel nunca usa a chave `service_role` nem `sb_secret_...`.
 - Senhas são tratadas exclusivamente pelo Supabase Auth; o site não armazena nem trafega senhas fora do Supabase.
 - Uploads aceitam apenas imagens raster (WebP, JPEG, PNG, AVIF), com limite de 10 MB no bucket; o painel comprime antes de enviar.
 

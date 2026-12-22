@@ -14,6 +14,18 @@ function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
 }
 
 /**
+ * Cabeçalhos públicos do Supabase.
+ * - Chave legada "anon public" (JWT, começa com eyJ): vai em apikey e Authorization.
+ * - Chave nova "Publishable key" (sb_publishable_...): vai somente em apikey,
+ *   como recomenda a documentação do Supabase (não é um JWT).
+ */
+function publicHeaders(key, extra = {}) {
+  const headers = { apikey: key, ...extra };
+  if (key.split('.').length === 3) headers.Authorization = `Bearer ${key}`;
+  return headers;
+}
+
+/**
  * Carrega o conteúdo publicado.
  * @returns {Promise<{ content: object, source: 'supabase'|'seed', version: number, updatedAt: string|null, error?: string }>}
  */
@@ -34,11 +46,7 @@ export async function loadPublicContent() {
     const response = await fetchWithTimeout(
       `${base}/rest/v1/site_content?id=eq.1&select=content,version,updated_at`,
       {
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          Accept: 'application/json'
-        },
+        headers: publicHeaders(key, { Accept: 'application/json' }),
         cache: 'no-store'
       }
     );
@@ -77,12 +85,10 @@ export async function sendContactMessage({ name, phone, message, honeypot = '' }
       `${base}/rest/v1/rpc/submit_message`,
       {
         method: 'POST',
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
+        headers: publicHeaders(key, {
           'Content-Type': 'application/json',
           Accept: 'application/json'
-        },
+        }),
         body: JSON.stringify({
           p_name: name,
           p_phone: phone,

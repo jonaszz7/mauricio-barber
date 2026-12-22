@@ -11,7 +11,7 @@ Este guia explica, passo a passo, como colocar o site no ar e ativar o painel ad
 | Supabase (Auth + Postgres + Storage) | `https://supabase.com` | Login da administradora, conteúdo salvo, fotos e mensagens |
 | WhatsApp | `wa.me` | Agendamentos, dúvidas e respostas às mensagens |
 
-O site não usa servidor próprio, framework, banco local nem rastreadores. A chave usada no front-end é a **`anon public`**, que é pública por natureza. **Nunca** coloque a chave `service_role` em nenhum arquivo do site.
+O site não usa servidor próprio, framework, banco local nem rastreadores. A chave usada no front-end é a **chave pública** do Supabase (**`Publishable key`** ou **`anon public`**), que é pública por natureza. **Nunca** coloque a chave `service_role` em nenhum arquivo do site.
 
 ---
 
@@ -76,20 +76,22 @@ Esses endereços são usados pelo e-mail de recuperação de senha. Se você usa
 Em **Project Settings** → **API** (ou **Data API**), copie:
 
 - **Project URL** — algo como `https://abcdefghijklm.supabase.co`
-- Chave **anon public** — uma sequência longa que começa com `eyJ...`
+- A **chave pública** do projeto. Dependendo da versão do painel, ela aparece como:
+  - **Publishable key** — começa com `sb_publishable_...` (padrão em projetos novos); ou
+  - **anon public** — a chave legada, uma sequência longa que começa com `eyJ...` (fica na aba de chaves legadas, se o painel estiver mostrando só as novas).
 
-Abra [`assets/js/config.js`](assets/js/config.js) e preencha:
+As duas são públicas por natureza e funcionam no site. Abra [`assets/js/config.js`](assets/js/config.js) e preencha:
 
 ```js
 export const SITE_CONFIG = {
   supabaseUrl: 'https://SEU-PROJETO.supabase.co',
-  supabaseAnonKey: 'SUA-CHAVE-ANON-PUBLIC',
+  supabaseAnonKey: 'SUA-CHAVE-PUBLICA',
   imagesBucket: 'site-images',
   adminPath: 'admin/'
 };
 ```
 
-> **Atenção:** use apenas a chave `anon public`. A chave `service_role` ignora todas as regras de segurança e nunca deve sair do painel do Supabase.
+> **Atenção:** use somente a chave pública (`Publishable key` ou `anon public`). Nunca use a chave **secret** (`sb_secret_...`) nem a **service_role**: elas ignoram todas as regras de segurança e nunca devem sair do painel do Supabase.
 
 ---
 
@@ -179,7 +181,7 @@ delete from public.messages where created_at < now() - interval '12 months';
 - Sem Google Analytics, pixels, cookies de rastreamento ou fontes externas: as fontes são hospedadas no próprio site e o mapa do Google só carrega após clique.
 - A página [`privacidade.html`](privacidade.html) explica o tratamento de dados e é atualizada automaticamente com nome, cidade, WhatsApp e e-mail publicados no painel.
 
-Recomendações: use senha única e forte para o painel, não compartilhe a conta, mantenha o arquivo `config.js` apenas com a chave `anon public` e revise a Política de Privacidade sempre que mudar a forma de contato ou contratar novos serviços.
+Recomendações: use senha única e forte para o painel, não compartilhe a conta, mantenha o arquivo `config.js` apenas com a chave pública (`Publishable key` ou `anon public`) e revise a Política de Privacidade sempre que mudar a forma de contato ou contratar novos serviços.
 
 ---
 
@@ -187,7 +189,7 @@ Recomendações: use senha única e forte para o painel, não compartilhe a cont
 
 | Sintoma | Causa provável | O que fazer |
 | --- | --- | --- |
-| `/admin/` mostra “Falta pouco para ativar o painel” | `config.js` sem URL/chave válidas ou `vendor/supabase.js` não carregou | Preencha `supabaseUrl` e `supabaseAnonKey` com a URL do projeto e a chave `anon public`; publique novamente e recarregue sem cache |
+| `/admin/` mostra “Falta pouco para ativar o painel” | `config.js` sem URL/chave válidas ou `vendor/supabase.js` não carregou | Preencha `supabaseUrl` e `supabaseAnonKey` com a URL do projeto e a chave pública (`Publishable key` ou `anon public`); publique novamente e recarregue sem cache |
 | Login diz “E-mail ou senha incorretos” | Conta inexistente, senha errada ou e-mail não confirmado | Confira em Authentication → Users; crie a conta com **Auto Confirm User** ou use “Esqueci minha senha” |
 | Login diz “conta não autorizada” | Falta a linha em `admin_users` | Rode o `insert into public.admin_users ...` do passo 1.2 com o e-mail exato |
 | “Não foi possível verificar a permissão desta conta” / “Tabela não encontrada” | `supabase/schema.sql` não foi executado (ou foi executado pela metade) | Execute o `schema.sql` inteiro no SQL Editor; ele pode ser rodado de novo sem apagar dados |

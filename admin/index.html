@@ -41,14 +41,14 @@
         <ol class="setup-steps">
           <li>Crie um projeto gratuito no <a href="https://supabase.com" target="_blank" rel="noopener">Supabase</a>.</li>
           <li>No SQL Editor do projeto, execute o arquivo <code>supabase/schema.sql</code>.</li>
-          <li>Em <em>Project Settings → API</em>, copie a <strong>Project URL</strong> e a chave <strong>anon public</strong>.</li>
+          <li>Em <em>Project Settings → API</em>, copie a <strong>Project URL</strong> e a chave pública (<strong>Publishable key</strong> ou <strong>anon public</strong>).</li>
           <li>Cole as duas em <code>assets/js/config.js</code> e publique o site novamente.</li>
           <li>Crie a conta da administradora e autorize o e-mail dela no banco (passo a passo em <code>SETUP.md</code>).</li>
         </ol>
 
         <div class="setup-note">
-          <strong>Importante:</strong> use somente a chave <code>anon public</code>. Nunca coloque a chave
-          <code>service_role</code> no site — ela dá acesso total ao banco.
+          <strong>Importante:</strong> use somente a chave pública (<code>Publishable key</code> ou <code>anon public</code>).
+          Nunca coloque a chave <code>service_role</code> ou <code>sb_secret_...</code> no site — elas dão acesso total ao banco.
         </div>
 
         <div class="auth-links">
