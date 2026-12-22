@@ -1,0 +1,11 @@
+{
+  "name": "mauricio-barber-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site estático e painel administrativo da Maurício Barber (São Luís Gonzaga — MA).",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "serve": "python3 -m http.server 8765"
+  }
+}

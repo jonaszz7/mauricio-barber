@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Corte, barba, capricho e estilo">
+  <defs>
+    <path id="circlePath" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#1C4636"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#FFF8EE" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".65"/>
+  <text fill="#FFF8EE" font-family="'Plus Jakarta Sans', Arial, Helvetica, sans-serif" font-size="16.5" font-weight="800" letter-spacing="3.2">
+    <textPath href="#circlePath" startOffset="0">CORTE • BARBA • CAPRICHO • ESTILO •</textPath>
+  </text>
+  <circle cx="100" cy="100" r="46" fill="#F6C352"/>
+  <g transform="translate(76 76) scale(2)" fill="none" stroke="#1C4636" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>
+  </g>
+</svg>

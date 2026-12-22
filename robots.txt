@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /mauricio-barber/admin/
+Sitemap: https://jonaszz7.github.io/mauricio-barber/sitemap.xml

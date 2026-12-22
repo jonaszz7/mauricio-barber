@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Ilustração de uma cadeira de barbeiro, poste de barbeiro e planta</title>
+  <desc id="heroDesc">Cena colorida com cadeira de barbeiro em tons de terracota sobre um sol amarelo, poste de barbeiro listrado e uma planta em vaso.</desc>
+  <defs>
+    <pattern id="polePattern" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="36" height="36" fill="#FFF8EE"/>
+      <rect width="12" height="36" fill="#D9563B"/>
+      <rect x="12" width="12" height="36" fill="#1C4636"/>
+    </pattern>
+    <clipPath id="poleClip">
+      <rect x="106" y="236" width="44" height="314" rx="22"/>
+    </clipPath>
+    <g id="leafShape">
+      <path d="M0 0C14-34 50-52 88-48 76-12 44 14 0 0Z"/>
+      <path d="M6-4C28-17 58-35 83-46" fill="none" stroke="#FFF8EE" stroke-width="2.4" stroke-linecap="round" opacity=".28"/>
+    </g>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .float-slow { animation: floaty 6s ease-in-out infinite; }
+        .float-slower { animation: floaty 7.2s ease-in-out infinite; animation-delay: -2.4s; }
+        .sparkle { animation: twinkle 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .sparkle--2 { animation-delay: -1.4s; }
+        .sparkle--3 { animation-delay: -2.6s; }
+        .leaf-sway { animation: sway 6s ease-in-out infinite; transform-origin: 588px 504px; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+        @keyframes twinkle { 0%, 100% { opacity: .3; transform: scale(.72) rotate(0deg); } 50% { opacity: 1; transform: scale(1.08) rotate(18deg); } }
+        @keyframes sway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.3deg); } }
+      }
+    </style>
+  </defs>
+
+  <!-- Fundo orgânico -->
+  <path d="M110 344c0-141 105-254 250-254 149 0 258 104 258 254 0 149-104 282-258 282S110 493 110 344Z" fill="#FBE0C9"/>
+
+  <!-- Sol -->
+  <circle cx="352" cy="302" r="198" fill="#F6C352"/>
+  <circle cx="352" cy="302" r="170" fill="none" stroke="#FFF8EE" stroke-width="2.5" stroke-dasharray="1 13" stroke-linecap="round" opacity=".8"/>
+  <circle cx="352" cy="302" r="198" fill="none" stroke="#152A21" stroke-width="5" opacity=".92"/>
+
+  <!-- Piso -->
+  <ellipse cx="350" cy="616" rx="248" ry="27" fill="#D9B99F" opacity=".55"/>
+  <ellipse cx="350" cy="607" rx="196" ry="21" fill="#1C4636" opacity=".16"/>
+
+  <!-- Planta -->
+  <g class="leaf-sway">
+    <path d="M588 508c-4-72 0-122 14-188" fill="none" stroke="#1C4636" stroke-width="7" stroke-linecap="round"/>
+    <path d="M588 508c-24-52-52-84-88-112" fill="none" stroke="#1C4636" stroke-width="7" stroke-linecap="round"/>
+    <path d="M588 508c22-40 60-72 98-94" fill="none" stroke="#1C4636" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(600 322) rotate(-78) scale(1.22)" fill="#1C4636"><use href="#leafShape"/></g>
+    <g transform="translate(596 356) rotate(-128) scale(1.05)" fill="#2F6B52"><use href="#leafShape"/></g>
+    <g transform="translate(606 400) rotate(-30) scale(1.16)" fill="#2F6B52"><use href="#leafShape"/></g>
+    <g transform="translate(580 420) rotate(-150) scale(.96)" fill="#9CBF9F"><use href="#leafShape"/></g>
+    <g transform="translate(612 444) rotate(-10) scale(1.02)" fill="#1C4636"><use href="#leafShape"/></g>
+    <g transform="translate(566 462) rotate(-170) scale(.84)" fill="#1C4636"><use href="#leafShape"/></g>
+  </g>
+  <path d="M540 520h96l-12 92h-72z" fill="#D9563B" stroke="#152A21" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M549 553l11 11 11-11 11 11 11-11 11 11 11-11" fill="none" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <rect x="528" y="504" width="120" height="26" rx="13" fill="#E87052" stroke="#152A21" stroke-width="6"/>
+
+  <!-- Poste de barbeiro -->
+  <g>
+    <rect x="88" y="588" width="80" height="22" rx="11" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+    <rect x="108" y="566" width="40" height="28" rx="8" fill="#1C4636" stroke="#152A21" stroke-width="5"/>
+    <circle cx="128" cy="184" r="16" fill="#F6C352" stroke="#152A21" stroke-width="6"/>
+    <rect x="96" y="198" width="64" height="28" rx="14" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+    <rect x="106" y="236" width="44" height="314" rx="22" fill="#FFF8EE" stroke="#152A21" stroke-width="6"/>
+    <g clip-path="url(#poleClip)">
+      <rect x="106" y="236" width="44" height="314" fill="url(#polePattern)"/>
+    </g>
+    <rect x="113" y="252" width="9" height="282" rx="4.5" fill="#FFF8EE" opacity=".5"/>
+    <rect x="100" y="226" width="56" height="15" rx="7.5" fill="#F6C352" stroke="#152A21" stroke-width="5"/>
+    <rect x="100" y="545" width="56" height="15" rx="7.5" fill="#F6C352" stroke="#152A21" stroke-width="5"/>
+    <rect x="96" y="556" width="64" height="28" rx="14" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+  </g>
+
+  <!-- Cadeira de barbeiro -->
+  <g>
+    <!-- base e coluna -->
+    <rect x="280" y="588" width="140" height="24" rx="12" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+    <path d="M300 594h100" stroke="#FFF8EE" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+    <rect x="333" y="520" width="34" height="76" rx="10" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+    <rect x="327" y="538" width="46" height="13" rx="6.5" fill="#F6C352" stroke="#152A21" stroke-width="5"/>
+
+    <!-- encosto -->
+    <path d="M276 412V244c0-42 30-72 74-72s74 30 74 72v168z" fill="#D9563B" stroke="#152A21" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="302" y="236" width="96" height="164" rx="34" fill="#E87052" stroke="#152A21" stroke-width="5"/>
+    <path d="M350 254v126" stroke="#152A21" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+    <path d="M318 300c20 9 44 9 64 0M318 348c20 9 44 9 64 0" fill="none" stroke="#152A21" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+    <g fill="#FFF8EE" stroke="#152A21" stroke-width="3">
+      <circle cx="350" cy="290" r="4.5"/>
+      <circle cx="325" cy="326" r="4.5"/>
+      <circle cx="375" cy="326" r="4.5"/>
+      <circle cx="350" cy="362" r="4.5"/>
+    </g>
+    <rect x="283" y="172" width="134" height="44" rx="22" fill="#FFF8EE" stroke="#152A21" stroke-width="6"/>
+    <path d="M310 194h80" stroke="#152A21" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".45"/>
+
+    <!-- braços -->
+    <rect x="246" y="372" width="26" height="60" rx="10" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+    <rect x="428" y="372" width="26" height="60" rx="10" fill="#1C4636" stroke="#152A21" stroke-width="6"/>
+    <rect x="230" y="350" width="84" height="28" rx="14" fill="#FFF8EE" stroke="#152A21" stroke-width="6"/>
+    <rect x="386" y="350" width="84" height="28" rx="14" fill="#FFF8EE" stroke="#152A21" stroke-width="6"/>
+
+    <!-- assento -->
+    <rect x="258" y="394" width="184" height="70" rx="32" fill="#D9563B" stroke="#152A21" stroke-width="6"/>
+    <path d="M282 413h136" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" opacity=".42"/>
+    <path d="M286 442h128" stroke="#152A21" stroke-width="3" stroke-linecap="round" opacity=".18"/>
+
+    <!-- apoio dos pés -->
+    <path d="M292 462v48M408 462v48" stroke="#152A21" stroke-width="10" stroke-linecap="round"/>
+    <rect x="280" y="504" width="140" height="21" rx="10.5" fill="#FFF8EE" stroke="#152A21" stroke-width="6"/>
+    <path d="M318 508v13M350 508v13M382 508v13" stroke="#152A21" stroke-width="3" stroke-linecap="round" opacity=".38"/>
+
+    <!-- toalha no braço -->
+    <path d="M248 358c-3 22-9 50-4 76 4 21 30 19 33-2 3-20 1-48 1-68z" fill="#FFF8EE" stroke="#152A21" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M247 402c9 5 20 4 28-1M247 418c9 5 20 4 28-1" fill="none" stroke="#F4A259" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ícones flutuantes -->
+  <g transform="translate(128 118)">
+    <g class="float-slow">
+      <circle r="46" fill="#FFF8EE" stroke="#152A21" stroke-width="5"/>
+      <g transform="translate(-22 -22) scale(1.85)" fill="none" stroke="#1C4636" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(622 112)">
+    <g class="float-slower">
+      <circle r="42" fill="#D9563B" stroke="#152A21" stroke-width="5"/>
+      <g transform="translate(-20 -20) scale(1.68)" fill="none" stroke="#FFF8EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="5" rx="2"/><path d="M6 10v8M9 10v6M12 10v8M15 10v6M18 10v8"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Brilhos -->
+  <g transform="translate(530 196)"><path class="sparkle" d="M0-22c1.4 11 5.6 16.6 20 20-14.4 3.4-18.6 9-20 20-1.4-11-5.6-16.6-20-20 14.4-3.4 18.6-9 20-20z" fill="#1C4636"/></g>
+  <g transform="translate(94 372)"><path class="sparkle sparkle--2" d="M0-17c1 8.5 4.3 12.8 15.5 15.5C4.3-1.5 1 3.2 0 12-1 3.2-4.3-1.5-15.5-1.5-4.3-4.2-1-8.5 0-17z" fill="#D9563B"/></g>
+  <g transform="translate(662 372)"><path class="sparkle sparkle--3" d="M0-14c.9 7 3.5 10.5 12.8 12.8C3.5 1 1 4.6 0 11.6-1 4.6-3.5 1-12.8-1.2-3.5-3.5-1-7 0-14z" fill="#F6C352"/></g>
+  <g transform="translate(232 96)"><path class="sparkle sparkle--2" d="M0-11c.7 5.5 2.8 8.3 10 10-7.2 1.7-9.3 4.5-10 10-.7-5.5-2.8-8.3-10-10 7.2-1.7 9.3-4.5 10-10z" fill="#1C4636"/></g>
+  <g transform="translate(486 82)"><path class="sparkle sparkle--3" d="M0-12c.8 6 3 9 11 11-8 1.9-10.2 4.9-11 11-.8-6.1-3-9.1-11-11 8-2 10.2-5 11-11z" fill="#D9563B"/></g>
+  <circle cx="196" cy="510" r="5" fill="#F6C352"/>
+  <circle cx="668" cy="488" r="4" fill="#FFF8EE"/>
+  <circle cx="70" cy="172" r="3.5" fill="#FFF8EE" opacity=".9"/>
+  <circle cx="492" cy="626" r="4" fill="#D9563B" opacity=".7"/>
+</svg>

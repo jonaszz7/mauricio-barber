@@ -1,0 +1,31 @@
+{
+  "name": "Maurício Barber — Barbearia em São Luís Gonzaga do Maranhão",
+  "short_name": "Maurício Barber",
+  "description": "Corte de cabelo, barba e cuidados masculinos em São Luís Gonzaga do Maranhão — MA.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbf5",
+  "theme_color": "#1c4636",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

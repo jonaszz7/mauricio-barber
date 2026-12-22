@@ -1,0 +1,30 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependências e logs
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Ambiente e segredos locais
+.env
+.env.*
+!.env.example
+
+# Builds e caches
+.wrangler/
+.cache/
+dist/
+tmp/
+
+# Backups e exports locais
+backups/
+*.local.json

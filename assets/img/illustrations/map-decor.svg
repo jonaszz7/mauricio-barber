@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Mapa ilustrado de São Luís Gonzaga do Maranhão">
+  <rect width="800" height="720" fill="#DDEBDD"/>
+  <!-- quarteirões -->
+  <g opacity=".95">
+    <rect x="38" y="48" width="180" height="126" rx="24" fill="#FBE0C9"/>
+    <rect x="254" y="36" width="152" height="112" rx="22" fill="#FFF8EE"/>
+    <rect x="470" y="64" width="164" height="96" rx="24" fill="#F6C352" opacity=".55"/>
+    <rect x="666" y="34" width="110" height="142" rx="24" fill="#FFF8EE"/>
+    <rect x="30" y="230" width="134" height="160" rx="24" fill="#FFF8EE"/>
+    <rect x="196" y="196" width="142" height="118" rx="26" fill="#9CBF9F"/>
+    <rect x="372" y="182" width="168" height="122" rx="26" fill="#FBE0C9"/>
+    <rect x="574" y="194" width="192" height="130" rx="26" fill="#FFF8EE"/>
+    <rect x="52" y="430" width="138" height="108" rx="24" fill="#9CBF9F"/>
+    <rect x="224" y="430" width="142" height="112" rx="26" fill="#FFF8EE"/>
+    <rect x="408" y="420" width="124" height="128" rx="24" fill="#FFF8EE"/>
+    <rect x="574" y="404" width="122" height="128" rx="24" fill="#FBE0C9"/>
+    <rect x="52" y="590" width="200" height="92" rx="24" fill="#FBE0C9"/>
+    <rect x="294" y="592" width="142" height="96" rx="24" fill="#F6C352" opacity=".55"/>
+    <rect x="488" y="584" width="268" height="104" rx="26" fill="#B7CFB7"/>
+  </g>
+  <!-- praças / árvores -->
+  <g fill="#1C4636" opacity=".8">
+    <circle cx="242" cy="240" r="14"/>
+    <circle cx="270" cy="268" r="10"/>
+    <circle cx="306" cy="236" r="8"/>
+    <circle cx="94" cy="470" r="13"/>
+    <circle cx="128" cy="486" r="9"/>
+    <circle cx="584" cy="610" r="14"/>
+    <circle cx="620" cy="640" r="10"/>
+    <circle cx="686" cy="614" r="12"/>
+    <circle cx="730" cy="646" r="7"/>
+  </g>
+  <!-- ruas -->
+  <g fill="none" stroke="#FFF8EE" stroke-width="42" stroke-linecap="round">
+    <path d="M-20 180C120 168 196 200 330 174s248-20 490 4"/>
+    <path d="M-20 382c170 2 258-8 412 0s252 10 428-2"/>
+    <path d="M-20 570c140-12 230 2 352 0s296-8 488 2"/>
+    <path d="M160 14c-6 122 4 308 0 470s-8 140-2 240"/>
+    <path d="M696 8c-8 150 4 312 0 460s6 150 0 260"/>
+  </g>
+  <g fill="none" stroke="#D9563B" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 18">
+    <path d="M120 640c64-34 88-74 126-128s82-100 140-128 74-58 96-102"/>
+  </g>
+  <!-- pin -->
+  <g transform="translate(502 252)">
+    <ellipse cx="0" cy="190" rx="70" ry="18" fill="#152A21" opacity=".16"/>
+    <path d="M0-22c-72 0-124 50-124 118 0 84 124 204 124 204S124 180 124 96C124 28 72-22 0-22z" fill="#D9563B" stroke="#152A21" stroke-width="9" stroke-linejoin="round"/>
+    <circle cx="0" cy="92" r="52" fill="#FFF8EE" stroke="#152A21" stroke-width="9"/>
+    <g transform="translate(-24 68)" fill="none" stroke="#1C4636" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>
+    </g>
+  </g>
+  <!-- estrelas -->
+  <path d="M162 104c1 8 4 12 15 14-11 2-14 6-15 14-1-8-4-12-15-14 11-2 14-6 15-14z" fill="#1C4636" opacity=".75"/>
+  <path d="M672 338c1 8 4 12 15 14-11 2-14 6-15 14-1-8-4-12-15-14 11-2 14-6 15-14z" fill="#D9563B" opacity=".8"/>
+  <circle cx="712" cy="566" r="7" fill="#FFF8EE"/>
+  <circle cx="598" cy="88" r="5" fill="#FFF8EE"/>
+</svg>
